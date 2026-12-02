@@ -17,6 +17,8 @@ html, body, div, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, 
 	--gray-light: #F2F2F2;
 	--gray-mid: #CCCCCC;
 	--gray-dark: #333333;
+	--pink-light: #FCE8EA;
+	--pink-mid: #F0C2C6;
 	--gutter: 1.25rem;
 }
 
@@ -83,11 +85,13 @@ main:focus {
 /* ---------- Header and navigation ---------- */
 
 header {
+	header {
 	display: grid;
 	gap: 0.5rem;
 	padding: 1rem var(--gutter) 0;
-	background: var(--gray-light);
-	border-bottom: 1px solid var(--gray-mid);
+	background: var(--pink-light);
+	border-bottom: 1px solid var(--pink-mid);
+}
 }
 
 h1 {
