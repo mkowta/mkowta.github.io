@@ -85,13 +85,11 @@ main:focus {
 /* ---------- Header and navigation ---------- */
 
 header {
-	header {
 	display: grid;
 	gap: 0.5rem;
 	padding: 1rem var(--gutter) 0;
 	background: var(--pink-light);
 	border-bottom: 1px solid var(--pink-mid);
-}
 }
 
 h1 {
@@ -210,14 +208,12 @@ div.home-container main {
 	padding: 0;
 }
 
-/* PHOTO SLOT: save your picture as home-background.jpg in this folder.
-   The 60% in both places below controls how dark the layer over it is
-   (higher number = darker, 0% = no dark layer). */
+/* Hero: solid light pink (change the color with --pink-light or --pink-mid in :root) */
 section.hero {
 	min-height: 0;
 	padding: 3rem var(--gutter);
-	background: linear-gradient(rgb(0 0 0 / 60%), rgb(0 0 0 / 60%)), url(frontbackground.jpg) center / cover no-repeat var(--gray-dark);
-	color: var(--white);
+	background: var(--pink-light);
+	color: var(--gray-dark);
 }
 
 section.hero address {
@@ -225,7 +221,7 @@ section.hero address {
 }
 
 section.hero a:focus-visible {
-	outline-color: var(--white);
+	outline-color: var(--gray-dark);
 }
 
 
@@ -256,6 +252,4 @@ li.card {
 	transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-li.card:hover {
-	transform: translateY(-0.25rem);
-	box-shadow: 0 0.5rem 1rem rgb(0 0 0 /
+/* ...paste the rest of your original file from li.card:hover downward... */
