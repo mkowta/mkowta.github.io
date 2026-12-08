@@ -20,6 +20,7 @@ html, body, div, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, 
 	--pink-light: #FCE8EA;
 	--pink-mid: #F0C2C6;
 	--pink-dark: #C2476B;
+	--cream: #FFF6E3;
 	--price-brown: #9C4A12;
 	--gutter: 1.25rem;
 }
@@ -242,12 +243,13 @@ div.home-container main {
 }
 
 /* PHOTO SLOT: save your picture as hero-background.jpg in the same folder as your HTML files.
-   The 70% controls how much of a white layer sits over the photo so the dark text stays readable
-   (higher number = paler photo, 0% = photo only). Until the photo is there, the hero shows light pink. */
+   The 70% controls how much of a cream layer sits over the photo so the dark text stays readable
+   (higher number = paler photo, 0% = photo only). Until the photo is there, the hero shows solid cream.
+   If you change the cream color, change the 255 246 227 numbers below to match. */
 section.hero {
 	min-height: 0;
 	padding: 3rem var(--gutter);
-	background: linear-gradient(rgb(255 255 255 / 70%), rgb(255 255 255 / 70%)), url(hero-background.jpg) center / cover no-repeat var(--pink-light);
+	background: linear-gradient(rgb(255 246 227 / 70%), rgb(255 246 227 / 70%)), url(hero-background.jpg) center / cover no-repeat var(--cream);
 	color: var(--gray-dark);
 }
 
