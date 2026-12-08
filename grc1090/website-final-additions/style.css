@@ -30,8 +30,10 @@ html {
 }
 
 /* The sides of the page are now light pink (was gray). */
+html,
 body {
 	background: var(--pink-light);
+}
 	color: var(--ink);
 	font-family: var(--font-body);
 	line-height: 1.6;
