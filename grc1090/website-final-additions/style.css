@@ -29,8 +29,9 @@ html {
 	scroll-behavior: smooth;
 }
 
+/* The sides of the page are now light pink (was gray). */
 body {
-	background: var(--gray-page);
+	background: var(--pink-light);
 	color: var(--ink);
 	font-family: var(--font-body);
 	line-height: 1.6;
@@ -234,11 +235,13 @@ div.home-container main {
 	padding: 0;
 }
 
-/* Hero: solid light pink (swap in var(--pink-mid) for a deeper pink) */
+/* PHOTO SLOT: save your picture as hero-background.jpg in the same folder as your HTML files.
+   The 70% controls how much of a white layer sits over the photo so the dark text stays readable
+   (higher number = paler photo, 0% = photo only). Until the photo is there, the hero shows light pink. */
 section.hero {
 	min-height: 0;
 	padding: 3rem var(--gutter);
-	background: var(--pink-light);
+	background: linear-gradient(rgb(255 255 255 / 70%), rgb(255 255 255 / 70%)), url(hero-background.jpg) center / cover no-repeat var(--pink-light);
 	color: var(--gray-dark);
 }
 
@@ -279,6 +282,7 @@ li.card {
 }
 
 /* >>> PASTE THE REST OF YOUR ORIGINAL style.css HERE, starting with the li.card:hover rule <<< */
+
 
 /* Keep this block at the very end of the file: turns motion off for visitors who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
