@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GrC Open House</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f7f7f3;
+      color: #1d2922;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 1.5rem 1rem;
+      background: #154734;
+      color: #fff;
+      border-bottom: 6px solid #BD8B13;
+    }
+
+    header div,
+    main {
+      width: min(100% - 2rem, 64rem);
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+
+    main {
+      padding: 1.5rem 0 3rem;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      color: #154734;
+      font-size: 1.4rem;
+    }
+
+    .event-details {
+      margin-bottom: 2rem;
+    }
+
+    .event-details p {
+      margin: 0.3rem 0;
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .activity-card {
+      border: 2px solid #154734;
+      border-radius: 0.35rem;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .activity-card summary {
+      min-height: 44px;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+    }
+
+    .activity-card summary strong,
+    .activity-card summary span {
+      display: block;
+    }
+
+    .activity-card summary strong {
+      color: #154734;
+    }
+
+    .activity-card[open] summary {
+      border-left: 6px solid #BD8B13;
+    }
+
+    .activity-card summary:focus-visible {
+      outline: 3px solid #BD8B13;
+      outline-offset: -4px;
+    }
+
+    .activity-description {
+      margin: 0;
+      padding: 1rem;
+      border-top: 1px solid #154734;
+    }
+
+    @media (min-width: 48rem) {
+      .activity-list {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div>
+      <h1>GrC Open House</h1>
+    </div>
+  </header>
+
+  <main>
+    <section class="event-details" aria-labelledby="event-heading">
+      <h2 id="event-heading">Event details</h2>
+      <p><strong>Date:</strong> Saturday, April 17, 2027</p>
+      <p><strong>Event hours:</strong> 1:00–3:00 p.m.</p>
+      <p><strong>Location:</strong> Building 26</p>
+      <p><strong>Cost:</strong> Free</p>
+      <p><strong>Registration:</strong> Not required</p>
+    </section>
+
+    <section aria-labelledby="activities-heading">
+      <h2 id="activities-heading">Activities</h2>
+      <p>Select an activity to show or hide its description.</p>
+
+      <div class="activity-list">
+        <details class="activity-card">
+          <summary>
+            <strong>Design a Package</strong>
+            <span>1:15–1:40 p.m. · Room A</span>
+            <span>Show or hide description</span>
+          </summary>
+          <p class="activity-description">
+            Explore how package graphics and physical structure work together. Design, print, convert, and take home a personalized package.
+          </p>
+        </details>
+
+        <details class="activity-card">
+          <summary>
+            <strong>Build a Digital Experience</strong>
+            <span>1:15–1:40 p.m. · Room B</span>
+            <span>Show or hide description</span>
+          </summary>
+          <p class="activity-description">
+            Try an interactive prototype and examine how interface decisions affect a user's ability to complete a task.
+          </p>
+        </details>
+
+        <details class="activity-card">
+          <summary>
+            <strong>Plan a Campaign</strong>
+            <span>1:45–2:10 p.m. · Room C</span>
+            <span>Show or hide description</span>
+          </summary>
+          <p class="activity-description">
+            Connect creative work, production requirements, project responsibilities, and client commitments. Design and build several campaign artifacts for keepsake.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
