@@ -98,11 +98,14 @@ main:focus {
 
 /* ---------- Header and navigation ---------- */
 
+/* Feedback: logo was against the bottom of the header, so padding is now even on top and bottom,
+   and the logo is centered (horizontally on phones, vertically on wider screens). */
 header {
 	display: flex;
 	flex-direction: column;
+	align-items: center;
 	gap: 0.5rem;
-	padding: 1rem var(--gutter) 0;
+	padding: 1rem var(--gutter);
 	background: var(--pink-dark);
 	border-bottom: 1px solid var(--accent-dark);
 }
@@ -292,6 +295,25 @@ li.card {
 /* >>> PASTE THE REST OF YOUR ORIGINAL style.css HERE, starting with the li.card:hover rule <<< */
 
 
+/* ---------- Feedback fixes: cards ---------- */
+
+/* Same image height on every card (no Photoshop needed): the photo is cropped to fit. */
+li.card img {
+	height: 13rem;
+	object-fit: cover;
+}
+
+/* Padding so the text no longer touches the card border. */
+li.card .card-body {
+	flex: 1;
+	padding: 1.25rem 1.25rem 1.5rem;
+}
+
+li.card .card-body h3 {
+	margin-top: 0;
+}
+
+
 /* ---------- Whole card is a link ---------- */
 
 li.card a.card-link::after {
@@ -359,6 +381,25 @@ main.menu section li p.description {
 	grid-area: desc;
 	margin: 0.25rem 0 0;
 	color: var(--ink-soft);
+}
+
+/* Feedback: space above each menu heading so it sits away from the divider above. */
+main.menu section h3 {
+	margin-top: 3rem;
+}
+
+
+/* ---------- Feedback fixes: contact page headings ---------- */
+
+section.copy h3 {
+	margin-top: 2rem;
+}
+
+
+/* ---------- Feedback fixes: footer ---------- */
+
+footer {
+	padding: 1.5rem var(--gutter);
 }
 
 
