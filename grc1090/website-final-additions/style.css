@@ -246,4 +246,98 @@ p.slogan {
 }
 
 p.intro {
-	max-width:
+	max-width: 26em;
+	margin: 0 0 1.5em;
+	font-size: 1.25em;
+}
+
+div.home-container main {
+	padding: 0;
+}
+
+/* PHOTO SLOT: save your picture as hero-background.jpg in the same folder as your HTML files.
+   The 70% controls how much of a cream layer sits over the photo so the dark text stays readable
+   (higher number = paler photo, 0% = photo only). Until the photo is there, the hero shows solid cream.
+   If you change the cream color, change the 255 246 227 numbers below to match. */
+section.hero {
+	min-height: 0;
+	padding: 3rem var(--gutter);
+	background: linear-gradient(rgb(255 246 227 / 70%), rgb(255 246 227 / 70%)), url(hero-background.jpg) center / cover no-repeat var(--cream);
+	color: var(--gray-dark);
+}
+
+section.hero address {
+	margin-top: 2.5rem;
+}
+
+section.hero a:focus-visible {
+	outline-color: var(--gray-dark);
+}
+
+
+/* ---------- Flexbox cards (home page) ---------- */
+
+section.favorites {
+	padding: 3rem var(--gutter) 3.5rem;
+}
+
+section.favorites h2 {
+	margin-bottom: 1em;
+}
+
+ul.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	gap: 1.5rem;
+}
+
+li.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 15rem;
+	border: 1px solid var(--gray-mid);
+	border-top: 0.3rem solid var(--accent);
+	background: var(--white);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Stand-in styles (replace with your original rules if you find them) */
+li.card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 12%);
+}
+
+li.card img {
+	width: 100%;     /* fills the card */
+	height: auto;    /* keeps each picture's own shape, no cropping */
+}
+
+div.card-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 1.25rem;
+}
+
+div.card-body p {
+	flex: 1;              /* pushes the link to the bottom of every card */
+}
+
+a.card-link {
+	color: var(--accent);
+	font-weight: 700;
+	text-decoration: underline;
+}
+
+a.card-link:hover {
+	color: var(--accent-dark);
+}
+
+
+/* ---------- Footer ---------- */
+
+footer {
+	padding: 1.25rem var(--gutter);
+	background: var(--pink-dark);
+	color:
