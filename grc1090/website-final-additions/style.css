@@ -101,17 +101,29 @@ main:focus {
 header {
 	display: flex;
 	flex-direction: column;
+	align-items: center;       /* centers the logo on phones */
 	gap: 0.5rem;
 	padding: 1rem var(--gutter) 0;
 	background: var(--pink-dark);
 	border-bottom: 1px solid var(--accent-dark);
 }
 
+header nav {
+	align-self: stretch;       /* nav links fill the width on phones */
+}
+
 @media (min-width: 48em) {
 	header {
 		flex-direction: row;
-		align-items: center;
-		justify-content: space-between;
+		justify-content: space-between;  /* logo left, nav right */
+	}
+
+	header nav {
+		align-self: auto;
+	}
+
+	header h1 {
+		padding-bottom: 1rem;  /* balances the 1rem top padding so the logo sits centered */
 	}
 
 	nav ul li {
@@ -124,7 +136,8 @@ header a:focus-visible {
 }
 
 h1 {
-	width: 6rem;
+	width: 6rem;               /* logo size: change this number to resize */
+	flex-shrink: 0;            /* keeps the logo from squishing */
 }
 
 a {
@@ -289,7 +302,51 @@ li.card {
 	transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* >>> PASTE THE REST OF YOUR ORIGINAL style.css HERE, starting with the li.card:hover rule <<< */
+/* Stand-in styles (replace with your original rules if you find them) */
+li.card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 12%);
+}
+
+li.card img {
+	height: 12rem;
+	object-fit: cover;
+}
+
+div.card-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 1.25rem;
+}
+
+div.card-body p {
+	flex: 1;              /* pushes the link to the bottom of every card */
+}
+
+a.card-link {
+	color: var(--accent);
+	font-weight: 700;
+	text-decoration: underline;
+}
+
+a.card-link:hover {
+	color: var(--accent-dark);
+}
+
+
+/* ---------- Footer ---------- */
+
+footer {
+	padding: 1.25rem var(--gutter);
+	background: var(--pink-dark);
+	color: var(--white);
+	text-align: center;
+}
+
+footer p {
+	margin: 0;
+}
 
 
 /* ---------- Menu items: two columns, name and price on one line ---------- */
