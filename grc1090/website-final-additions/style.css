@@ -32,7 +32,7 @@ html {
 	scroll-behavior: smooth;
 }
 
-/* The sides of the page are light pink (was gray). */
+/* The sides of the page are light pink. */
 body {
 	background: var(--pink-light);
 	color: var(--ink);
@@ -75,7 +75,6 @@ a:focus-visible {
 	outline-offset: 0.15em;
 }
 
-
 a.skip-link {
 	position: absolute;
 	top: -4rem;
@@ -96,10 +95,9 @@ main:focus {
 }
 
 
-/* ---------- Header and navigation ---------- */
+/* ---------- Header and navigation (flexbox) ---------- */
 
-/* Feedback: logo was against the bottom of the header, so padding is now even on top and bottom,
-   and the logo is centered (horizontally on phones, vertically on wider screens). */
+/* The header is a flex container: logo and nav stack on phones, sit side by side on wider screens. */
 header {
 	display: flex;
 	flex-direction: column;
@@ -115,10 +113,6 @@ header {
 		flex-direction: row;
 		align-items: center;
 		justify-content: space-between;
-	}
-
-	nav ul li {
-		flex: none;
 	}
 }
 
@@ -139,16 +133,26 @@ address a {
 	text-decoration: underline;
 }
 
+/* The nav list is a flex container too: the links sit in a row. */
 nav ul {
 	display: flex;
+	justify-content: center;
 }
 
 ul li {
 	list-style-type: none;
 }
 
+/* On phones the links share the full width equally. */
 nav ul li {
 	flex: 1;
+}
+
+/* On wider screens the links take only the space they need. */
+@media (min-width: 48em) {
+	nav ul li {
+		flex: none;
+	}
 }
 
 nav ul li a {
@@ -289,22 +293,25 @@ li.card {
 	border: 1px solid var(--gray-mid);
 	border-top: 0.3rem solid var(--accent);
 	background: var(--white);
+	cursor: pointer;
 	transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* >>> PASTE THE REST OF YOUR ORIGINAL style.css HERE, starting with the li.card:hover rule <<< */
+li.card:hover {
+	transform: translateY(-0.25rem);
+	box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 15%);
+}
 
-
-/* ---------- Feedback fixes: cards ---------- */
-
-/* Same image height on every card (no Photoshop needed): the photo is cropped to fit. */
+/* Every card photo is the same height, cropped to fit. */
 li.card img {
 	height: 13rem;
 	object-fit: cover;
 }
 
-/* Padding so the text no longer touches the card border. */
+/* Padding keeps the text away from the card border. */
 li.card .card-body {
+	display: flex;
+	flex-direction: column;
 	flex: 1;
 	padding: 1.25rem 1.25rem 1.5rem;
 }
@@ -313,17 +320,25 @@ li.card .card-body h3 {
 	margin-top: 0;
 }
 
+li.card .card-body p {
+	flex: 1;
+}
 
-/* ---------- Whole card is a link ---------- */
+li.card a.card-link {
+	color: var(--accent);
+	font-weight: 700;
+	text-decoration: underline;
+}
 
+li.card a.card-link:hover {
+	color: var(--accent-dark);
+}
+
+/* The whole card is clickable: the link stretches over the entire card. */
 li.card a.card-link::after {
 	content: "";
 	position: absolute;
 	inset: 0;
-}
-
-li.card {
-	cursor: pointer;
 }
 
 li.card:focus-within {
@@ -336,8 +351,49 @@ li.card a.card-link:focus-visible {
 }
 
 
-/* ---------- Menu items: two columns, name and price on one line ---------- */
+/* ---------- About and Contact pages ---------- */
 
+main > img {
+	max-height: 24rem;
+	object-fit: cover;
+	margin-bottom: 1.5rem;
+}
+
+section.copy {
+	max-width: 42em;
+}
+
+/* Space above the Contact and Hours headings. */
+section.copy h3 {
+	margin-top: 2rem;
+}
+
+section.copy ul li {
+	padding: 0.25rem 0;
+}
+
+
+/* ---------- Menu page ---------- */
+
+p.lead {
+	max-width: 36em;
+	margin: 0 0 1.5rem;
+	font-size: 1.15em;
+	color: var(--ink-soft);
+}
+
+main.menu section img {
+	height: 14rem;
+	object-fit: cover;
+	margin-bottom: 0.5rem;
+}
+
+/* Space above each menu heading so it sits away from the divider above. */
+main.menu section h3 {
+	margin-top: 3rem;
+}
+
+/* Two columns on wider screens, name and price on one line. */
 main.menu section ul {
 	display: grid;
 	grid-template-columns: 1fr;
@@ -383,27 +439,23 @@ main.menu section li p.description {
 	color: var(--ink-soft);
 }
 
-/* Feedback: space above each menu heading so it sits away from the divider above. */
-main.menu section h3 {
-	margin-top: 3rem;
-}
 
-
-/* ---------- Feedback fixes: contact page headings ---------- */
-
-section.copy h3 {
-	margin-top: 2rem;
-}
-
-
-/* ---------- Feedback fixes: footer ---------- */
+/* ---------- Footer ---------- */
 
 footer {
 	padding: 1.5rem var(--gutter);
+	background: var(--pink-light);
+	border-top: 1px solid var(--pink-mid);
+	font-size: 0.9em;
+}
+
+footer p {
+	margin: 0;
 }
 
 
-/* Keep this block at the very end of the file: turns motion off for visitors who prefer less motion */
+/* ---------- Reduced motion (keep at the end of the file) ---------- */
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
@@ -412,5 +464,11 @@ footer {
 	div.container,
 	div.home-container {
 		animation: none;
+	}
+
+	li.card,
+	nav ul li a,
+	a.button {
+		transition: none;
 	}
 }
